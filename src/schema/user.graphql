@@ -1,0 +1,22 @@
+type User {
+  id: ID!
+  email: String!
+  name: String
+  provider: String
+}
+
+type AuthPayload {
+  token: String
+  user: User
+}
+
+extend type Query {
+  me: User
+}
+
+extend type Mutation {
+  register(email: String!, password: String!, name: String): AuthPayload
+  login(email: String!, password: String!): AuthPayload
+  refreshToken: AuthPayload
+  logout: Boolean
+}
